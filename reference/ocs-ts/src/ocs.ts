@@ -18,6 +18,7 @@ import { fallowProvider } from "./fallow.ts";
 import type { ProviderResult, Severity, ValidationRecord } from "./provider.ts";
 import { DEFAULT_CONFIG, loadConfig } from "./config.ts";
 import { scanAddedLines, type SecretFinding } from "./secrets.ts";
+import { selectCheckpoint } from "./checkpoint.ts";
 import { OCS_VERSION } from "./version.ts";
 
 type Trigger = "explicit" | "command" | "save" | "agent" | "pre-restore";
@@ -323,7 +324,7 @@ function cmdLog(): void {
 function cmdRestore(which: string): void {
   const s = loadState();
   const sess = requireActive(s);
-  const cp = sess.checkpoints.find((c) => String(c.n) === which || c.commit.startsWith(which));
+  const cp = selectCheckpoint(sess.checkpoints, which);
   if (!cp) throw new Error(`no checkpoint matching "${which}"`);
   // Safety: snapshot current state first, so restore is never destructive.
   makeCheckpoint(sess, "pre-restore", "human", `pre-restore to #${cp.n}`);

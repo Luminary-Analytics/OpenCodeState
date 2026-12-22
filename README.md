@@ -93,3 +93,13 @@ See [examples/](examples/) for concrete session and package objects.
 ## License
 
 OpenCodeState is licensed under the Apache License 2.0.
+
+## Working in this checkout
+
+The [reference CLI](reference/ocs-ts/README.md) requires Node 23.6 or newer.
+The checked-in [Claude Code hook](.claude/settings.json) runs the local CLI
+after edits to record an agent checkpoint during an active session. Review
+the hook before trusting this checkout. No global hook is installed.
+
+For restore, an exact checkpoint number takes priority over a commit prefix.
+A prefix must identify exactly one checkpoint.
